@@ -1,0 +1,26 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "A6niKCb-fjrQ0kuPq2RIC"
+uri = "file://artifacts/heartmade-store/public/images/cake.png"
+type = "image"
+title = "Handmade pastel artisan cake"
+
+[[generated]]
+id = "g4c1VtAv1rIl3YlzPPKKA"
+uri = "file://artifacts/heartmade-store/public/images/crochet.png"
+type = "image"
+title = "Crochet artisan plush toy"
+
+[[generated]]
+id = "Q-DtyoEGxYe9MbmP5xnWm"
+uri = "file://artifacts/heartmade-store/public/images/craft.png"
+type = "image"
+title = "Handmade ceramic craft bowl"
+
+[[generated]]
+id = "if_goBygHXor8GXO3rOeJ"
+uri = "file://artifacts/heartmade-store/public/images/artwork.png"
+type = "image"
+title = "Watercolor pastel artwork"
