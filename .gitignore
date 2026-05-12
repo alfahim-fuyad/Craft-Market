@@ -1,4 +1,6 @@
-# See https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+# env files
+**/.env
+**/.env.*
 
 # compiled output
 dist
@@ -10,40 +12,31 @@ out-tsc
 
 # dependencies
 node_modules
+pnpm-lock.yaml
+.pnpm-store
 
-# IDEs and editors
-/.idea
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+# database / ORM
+drizzle
+drizzle/
 
-# IDE - VSCode
+# logs
+*.log
+npm-debug.log
+yarn-error.log
+testem.log
+
+# IDEs
+.idea
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# misc
-/.sass-cache
-/connect.lock
-/coverage
-/libpeerconnection.log
-npm-debug.log
-yarn-error.log
-testem.log
-/typings
-
-# System Files
+# system files
 .DS_Store
 Thumbs.db
 
-.cursor/rules/nx-rules.mdc
-.github/instructions/nx.instructions.md
-
-# Replit
+# replit
 .cache/
 .local/
