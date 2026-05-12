@@ -11,6 +11,7 @@ import couponsRouter from "./coupons";
 import addressesRouter from "./addresses";
 import newsletterRouter from "./newsletter";
 import storeRouter from "./store";
+import usersRouter from "./users";
 
 const router: IRouter = Router();
 
@@ -26,5 +27,6 @@ router.use(couponsRouter);
 router.use(addressesRouter);
 router.use(newsletterRouter);
 router.use(storeRouter);
+router.use(usersRouter);
 
 export default router;

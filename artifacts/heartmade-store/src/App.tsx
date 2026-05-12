@@ -4,6 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "next-themes";
 import { AuthProvider, useAuth } from "@/lib/auth";
+import { LanguageProvider } from "@/lib/i18n";
 
 import { Home } from "@/pages/Home";
 import { Products } from "@/pages/Products";
@@ -14,6 +15,8 @@ import { Orders } from "@/pages/Orders";
 import { OrderDetail } from "@/pages/OrderDetail";
 import { Login } from "@/pages/Login";
 import { Register } from "@/pages/Register";
+import { ForgotPassword } from "@/pages/ForgotPassword";
+import { ResetPassword } from "@/pages/ResetPassword";
 import { Profile } from "@/pages/Profile";
 import { Admin } from "@/pages/Admin";
 import NotFound from "@/pages/not-found";
@@ -23,8 +26,8 @@ const queryClient = new QueryClient({
     queries: {
       retry: 1,
       staleTime: 1000 * 60,
-    }
-  }
+    },
+  },
 });
 
 function ProtectedRoute({ component: Component, adminOnly = false }: { component: React.ComponentType; adminOnly?: boolean }) {
@@ -37,7 +40,6 @@ function ProtectedRoute({ component: Component, adminOnly = false }: { component
   );
   if (!isAuthenticated) return <Redirect to="/login" />;
   if (adminOnly && !isAdmin) return <Redirect to="/" />;
-
   return <Component />;
 }
 
@@ -49,6 +51,8 @@ function Router() {
       <Route path="/products/:slug" component={ProductDetail} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      <Route path="/forgot-password" component={ForgotPassword} />
+      <Route path="/reset-password" component={ResetPassword} />
       <Route path="/cart" component={Cart} />
       <Route path="/wishlist" component={Wishlist} />
       <Route path="/orders" component={Orders} />
@@ -68,10 +72,12 @@ function App() {
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <AuthProvider>
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Router />
-            </WouterRouter>
-            <Toaster />
+            <LanguageProvider>
+              <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                <Router />
+              </WouterRouter>
+              <Toaster />
+            </LanguageProvider>
           </AuthProvider>
         </TooltipProvider>
       </QueryClientProvider>

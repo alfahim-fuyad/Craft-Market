@@ -1,5 +1,6 @@
 import { Router, type IRouter } from "express";
 import bcrypt from "bcryptjs";
+import jwt from "jsonwebtoken";
 import { db } from "@workspace/db";
 import { usersTable } from "@workspace/db";
 import { eq } from "drizzle-orm";
@@ -7,6 +8,8 @@ import { authenticate, generateToken, type AuthRequest } from "../middlewares/au
 import { activityTable } from "@workspace/db";
 
 const router: IRouter = Router();
+
+const JWT_SECRET = process.env["SESSION_SECRET"] || "fallback-secret";
 
 router.post("/auth/register", async (req, res) => {
   try {
@@ -138,6 +141,84 @@ router.patch("/auth/me", authenticate, async (req: AuthRequest, res) => {
       avatar: user.avatar,
       createdAt: user.createdAt.toISOString(),
     });
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+router.post("/auth/forgot-password", async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) {
+      res.status(400).json({ error: "Email is required" });
+      return;
+    }
+    const [user] = await db
+      .select({ id: usersTable.id, email: usersTable.email })
+      .from(usersTable)
+      .where(eq(usersTable.email, email))
+      .limit(1);
+
+    if (!user) {
+      res.status(404).json({ error: "No account found with that email address" });
+      return;
+    }
+
+    const resetToken = jwt.sign(
+      { userId: user.id, email: user.email, purpose: "password-reset" },
+      JWT_SECRET,
+      { expiresIn: "1h" }
+    );
+
+    res.json({
+      message: "Reset link generated (demo mode — no email sent)",
+      resetToken,
+    });
+  } catch (err) {
+    req.log.error(err);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+router.post("/auth/reset-password", async (req, res) => {
+  try {
+    const { token, newPassword } = req.body;
+    if (!token || !newPassword) {
+      res.status(400).json({ error: "Token and new password are required" });
+      return;
+    }
+    if (newPassword.length < 8) {
+      res.status(400).json({ error: "Password must be at least 8 characters" });
+      return;
+    }
+
+    let payload: { userId: number; purpose: string };
+    try {
+      payload = jwt.verify(token, JWT_SECRET) as { userId: number; purpose: string };
+    } catch {
+      res.status(400).json({ error: "Invalid or expired reset token" });
+      return;
+    }
+
+    if (payload.purpose !== "password-reset") {
+      res.status(400).json({ error: "Invalid token type" });
+      return;
+    }
+
+    const passwordHash = await bcrypt.hash(newPassword, 10);
+    const [user] = await db
+      .update(usersTable)
+      .set({ passwordHash, updatedAt: new Date() })
+      .where(eq(usersTable.id, payload.userId))
+      .returning();
+
+    if (!user) {
+      res.status(404).json({ error: "User not found" });
+      return;
+    }
+
+    res.json({ message: "Password updated successfully" });
   } catch (err) {
     req.log.error(err);
     res.status(500).json({ error: "Internal server error" });
