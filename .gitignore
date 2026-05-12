@@ -1,31 +1,49 @@
-# env files
+# =========================
+# ENV FILES (VERY IMPORTANT)
+# =========================
+.env
+.env.*
 **/.env
 **/.env.*
 
-# compiled output
+# =========================
+# DEPENDENCIES
+# =========================
+node_modules
+.pnpm-store
+
+# =========================
+# BUILD OUTPUT
+# =========================
 dist
+build
+out
 tmp
 out-tsc
 *.tsbuildinfo
+
+# Expo (if used)
 .expo
 .expo-shared
 
-# dependencies
-node_modules
-pnpm-lock.yaml
-.pnpm-store
-
-# database / ORM
-drizzle
+# =========================
+# DATABASE / ORM
+# =========================
 drizzle/
+drizzle
 
-# logs
+# =========================
+# LOGS
+# =========================
 *.log
-npm-debug.log
-yarn-error.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 testem.log
 
-# IDEs
+# =========================
+# IDE / EDITORS
+# =========================
 .idea
 .vscode/*
 !.vscode/settings.json
@@ -33,10 +51,21 @@ testem.log
 !.vscode/launch.json
 !.vscode/extensions.json
 
-# system files
+# =========================
+# SYSTEM FILES
+# =========================
 .DS_Store
 Thumbs.db
 
-# replit
+# =========================
+# REPLIT / LOCAL CACHE
+# =========================
 .cache/
 .local/
+
+# =========================
+# OPTIONAL (GOOD FOR MONOREPO)
+# =========================
+turbo
+.vercel
+.next
