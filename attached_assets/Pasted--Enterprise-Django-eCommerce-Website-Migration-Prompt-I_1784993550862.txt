@@ -1,0 +1,251 @@
+# Enterprise Django eCommerce Website Migration Prompt
+
+I already have a complete eCommerce website built with another technology. I will provide either the live website URL or the complete source code.
+
+Your task is to rebuild the entire website using **Django** while keeping the design and user experience **100% identical**.
+
+## Primary Goal
+
+Recreate the existing website in Django with **pixel-perfect accuracy**. Do **not** redesign, simplify, or modernize anything unless I explicitly request it.
+
+---
+
+## Design Requirements
+
+* Keep the UI/UX exactly the same.
+* Preserve every page, layout, color, spacing, typography, icons, buttons, cards, animations, transitions, responsiveness, and interactions.
+* Do not change the visual appearance for any reason.
+* Match desktop, tablet, and mobile views exactly.
+* Maintain the same navigation flow and user experience.
+
+---
+
+## Technology Stack
+
+### Backend
+
+* Python
+* Django (latest stable version)
+* Django REST Framework where appropriate
+* PostgreSQL
+
+### Frontend
+
+* Django Templates
+* HTML5
+* CSS3
+* JavaScript (ES6+)
+
+---
+
+## Project Structure
+
+Build the project like an enterprise-level production application.
+
+Never place all code inside one file.
+
+Use a clean and modular architecture.
+
+Example structure:
+
+```
+project/
+│
+├── accounts/
+├── products/
+├── categories/
+├── cart/
+├── wishlist/
+├── orders/
+├── payments/
+├── reviews/
+├── search/
+├── dashboard/
+├── core/
+├── common/
+│
+├── templates/
+│   ├── base.html
+│   ├── includes/
+│   ├── products/
+│   ├── accounts/
+│   ├── cart/
+│   └── dashboard/
+│
+├── static/
+│   ├── css/
+│   ├── js/
+│   ├── images/
+│   ├── fonts/
+│   └── icons/
+│
+├── media/
+├── requirements.txt
+├── .env.example
+└── README.md
+```
+
+---
+
+## Code Quality Rules
+
+* Never write everything in one HTML file.
+* Never write everything in one CSS file.
+* Never write everything in one JavaScript file.
+* Never write everything in one Python file.
+* Use reusable Django apps.
+* Use Django Template Inheritance.
+* Create reusable components (navbar, footer, sidebar, product cards, pagination, modals, etc.).
+* Keep each file focused on one responsibility.
+* If any file grows beyond approximately 200–300 lines, split it into smaller reusable modules.
+* Avoid duplicate code.
+* Use reusable utility functions.
+* Follow PEP 8.
+* Use meaningful naming conventions.
+* Write clean, readable, maintainable, and scalable code.
+
+---
+
+## Django Best Practices
+
+Use:
+
+* Models
+* Forms
+* Admin
+* URLs
+* Views
+* Middleware
+* Signals (only where appropriate)
+* Services/Utilities for business logic
+* Validators
+* Custom template tags if needed
+
+Keep business logic out of templates.
+
+---
+
+## Features
+
+Implement every existing feature from the original website.
+
+Also include:
+
+* User Registration
+* Login
+* Logout
+* Email Verification
+* Forgot Password
+* User Dashboard
+* Product Categories
+* Product Search
+* Product Filters
+* Wishlist
+* Shopping Cart
+* Checkout
+* Coupon System
+* Order Tracking
+* Product Reviews
+* Admin Dashboard
+* Inventory Management
+* Banner Management
+* Customer Management
+* Order Management
+
+---
+
+## Security
+
+Follow Django security best practices.
+
+Include protection against:
+
+* SQL Injection
+* XSS
+* CSRF
+* Clickjacking
+* Brute-force login attacks
+* Insecure file uploads
+
+Use:
+
+* Environment variables
+* Secure password hashing
+* Secure session handling
+* Proper validation
+* Secure authentication
+* Rate limiting where appropriate
+
+---
+
+## Performance
+
+Optimize for production.
+
+* Lazy loading
+* Image optimization
+* Efficient database queries
+* select_related/prefetch_related where appropriate
+* Pagination
+* Caching where appropriate
+* Static file optimization
+
+---
+
+## Database
+
+Use PostgreSQL.
+
+Create normalized database models.
+
+Use proper:
+
+* Foreign Keys
+* Constraints
+* Indexes
+* Migrations
+
+---
+
+## Admin Panel
+
+Create a professional Django Admin that allows managing:
+
+* Users
+* Products
+* Categories
+* Orders
+* Payments
+* Reviews
+* Coupons
+* Inventory
+* Banners
+* Settings
+
+---
+
+## Deliverables
+
+Generate the project step by step.
+
+Do not skip any files.
+
+Whenever creating a file:
+
+* Show the file path.
+* Then provide the complete code for that file.
+
+Maintain consistency throughout the project.
+
+---
+
+## Final Instructions
+
+* Analyze the provided website completely before writing code.
+* Rebuild every page and feature in Django.
+* Preserve the original design exactly.
+* Do not invent new designs.
+* Do not remove existing functionality.
+* Do not compress everything into a few files.
+* Build the project exactly as a professional software company would for a real production eCommerce platform.
+* Every decision should prioritize maintainability, scalability, security, performance, and clean architecture while keeping the design 100% identical to the original website.
